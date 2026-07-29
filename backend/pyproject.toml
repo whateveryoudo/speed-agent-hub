@@ -1,0 +1,30 @@
+[project]
+name = "speed-agent-api"
+version = "0.1.0"
+description = "some backendApi for Speed Agent Hub"
+readme = "README.md"
+authors = [
+    { name = "ykx", email = "15982819091@163.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.140.13",
+    "pydantic-settings>=2.14.2",
+    "uvicorn[standard]>=0.52.0",
+]
+
+[project.scripts]
+speed-agent-api = "speed_agent.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.15,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name="speed_agent"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.1.1",
+]
