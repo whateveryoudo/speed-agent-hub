@@ -3,11 +3,17 @@ from fastapi import FastAPI
 from speed_agent.api.router import router
 from fastapi.middleware.cors import CORSMiddleware
 from speed_agent.core.config import settings
+from speed_agent.core.db import dispose_engine
+from contextlib import asynccontextmanager
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    await dispose_engine()
 
 def create_app() -> FastAPI:
     application = FastAPI(
-        title=settings.app_name, version=settings.app_version, debug=settings.debug
+        title=settings.app_name, lifespan=lifespan, version=settings.app_version, debug=settings.app_debug
     )
     application.add_middleware(
         CORSMiddleware,
@@ -22,7 +28,10 @@ def create_app() -> FastAPI:
 
 app = create_app()
 
-if __name__ == "__main__":
-    import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+def main() -> None:
+    import uvicorn
+    uvicorn.run("speed_agent.main:app", host="0.0.0.0", port=8000, reload=True)
+
+if __name__ == "__main__":
+    main()

@@ -11,7 +11,7 @@ def health() -> dict[str, Any]:
         "status": "ok",
         "app_name": settings.app_name,
         "app_version": settings.app_version,
-        "debug": settings.debug,
+        "debug": settings.app_debug,
         "api_prefix": settings.api_prefix,
         "core_origins": settings.core_origins,
     }

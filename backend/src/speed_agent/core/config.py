@@ -7,10 +7,12 @@ class Settings(BaseSettings):
 
     app_name: str = "Speed Agent API"
     app_version: str = "0.1.0"
-    debug: bool = False
+    app_debug: bool = False
     api_prefix: str = "/api/v1"
 
     core_origins: list[str] = ["http://localhost:3000"]
+
+    database_url: str = "postgresql://speed:speed@localhost:5432/speed_agent"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
