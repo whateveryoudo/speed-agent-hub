@@ -1,7 +1,6 @@
 from sqlalchemy.orm import DeclarativeBase
 from collections.abc import AsyncGenerator
-from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
-from sqlalchemy.orm import async_sessionmaker
+from sqlalchemy.ext.asyncio import async_sessionmaker, AsyncSession, create_async_engine
 from speed_agent.core.config import settings
 
 engine = create_async_engine(settings.database_url, echo=settings.app_debug)

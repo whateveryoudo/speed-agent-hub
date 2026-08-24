@@ -5,14 +5,17 @@ from functools import lru_cache
 
 class Settings(BaseSettings):
 
-    app_name: str = "Speed Agent API"
-    app_version: str = "0.1.0"
-    app_debug: bool = False
-    api_prefix: str = "/api/v1"
+    app_name: str
+    app_version: str
+    app_debug: bool
+    api_prefix: str
 
-    core_origins: list[str] = ["http://localhost:3000"]
+    core_origins: list[str]
 
-    database_url: str = "postgresql://speed:speed@localhost:5432/speed_agent"
+    database_url: str
+
+    openai_api_key: str
+    openai_base_url: str
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
