@@ -10,7 +10,7 @@ class AgentBase(BaseModel):
     description: str | None = Field(None, min_length=1, max_length=1000)
     system_prompt: str = Field(..., min_length=1, max_length=1000)
     model_provider: str = Field(default="openai")
-    model_name: str = Field(default="gpt-4o-mini", min_length=1, max_length=100)
+    model_name: str = Field(default="deepseek-v4-flash-ga-260731", min_length=1, max_length=100)
     temperature: float = Field(default=0.5, ge=0.0, le=1.0)
     max_steps: int = Field(default=10, ge=1)
     enabled_tools: list[str] = Field(default_factory=list)

@@ -18,7 +18,7 @@ class Agent(Base):
         String(100), default="openai", nullable=False
     )
     model_name: Mapped[str] = mapped_column(
-        String(100), default="gpt-4o-mini", nullable=False
+        String(100), default="deepseek-v4-flash-ga-260731", nullable=False
     )
     temperature: Mapped[float] = mapped_column(Float, default=0.5, nullable=False)
     max_steps: Mapped[int] = mapped_column(Integer, default=10, nullable=False)

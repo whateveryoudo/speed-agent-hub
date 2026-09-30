@@ -8,7 +8,7 @@ class RunRepository:
 
     async def create(self, run: AgentRun) -> AgentRun:
         self.db.add(run)
-        await self.db.commit()
+        await self.db.flush()
         await self.db.refresh(run)
         return run
 

@@ -2,6 +2,7 @@ from speed_agent.llm.gateway import ModelGateway
 from speed_agent.llm.schemas import ChatMessage, ChatCompletionResult
 from openai import AsyncOpenAI
 from speed_agent.core.config import settings
+from collections.abc import AsyncIterator
 
 
 class OpenAICompatibleGateway(ModelGateway):
@@ -25,3 +26,17 @@ class OpenAICompatibleGateway(ModelGateway):
                 response.usage.completion_tokens if response.usage else None
             ),
         )
+
+    async def stream(self, messages: list[ChatMessage]) -> AsyncIterator[str]:
+        stream = await self.client.chat.completions.create(
+            model=self.model,
+            temperature=self.temperature,
+            messages=[m.model_dump() for m in messages],
+            stream=True,
+        )
+        async for chunk in stream:
+            delta = (
+                chunk.choices[0].delta.content if chunk.choices[0].delta.content else ""
+            )
+            if delta:
+                yield delta

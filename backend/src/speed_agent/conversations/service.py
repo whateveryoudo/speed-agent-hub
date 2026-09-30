@@ -76,11 +76,6 @@ class ConversationService:
         await self.get_thread(thread_id)
         return await self.message_repository.list_by_thread(thread_id)
 
-    async def delete_thread(self, thread_id: uuid.UUID) -> None:
-        thread = await self.get_thread(thread_id)
-        await self.thread_repository.delete(thread)
-        await self.db.commit()
-
     async def get_message(self, message_id: uuid.UUID) -> Message | None:
         message = await self.message_repository.get(message_id)
         if message is None:
